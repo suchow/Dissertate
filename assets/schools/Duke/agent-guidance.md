@@ -23,3 +23,5 @@ Required deviations also include double-spaced lists and abstract text, prescrib
 The guide states side margins as fixed dimensions: 1.5 inches left and 1 inch right. This retains the school text width of 6 inches. The additional body-bottom clearance reserves room for the page number above its required bottom margin.
 
 Duke’s consistent-family instruction also applies to the display numeral. This edition uses regular Garamond lining numerals.
+
+The supplied example also embeds Computer Modern for mathematical symbols and Source Code Pro for code. These inherited exceptions have not been confirmed under the guide’s consistent-font instruction. Verify their acceptability with the school before submission. The ordinary text, captions, and chapter numerals use Garamond.

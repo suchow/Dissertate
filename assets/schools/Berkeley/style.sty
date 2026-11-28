@@ -18,6 +18,16 @@
 % Berkeley requirements, including the April 2026 revision:
 % https://grad.berkeley.edu/academics/degree-progress/dissertation/
 \geometry{reset,letterpaper,width=5.75in,centering,top=1in,bottom=1.25in,footskip=.4in}
+% Keep the house display composition independent of single-spaced body text.
+\AtBeginEnvironment{savequote}{\setstretch{2}}
+\let\berkeley@makechapterhead\@makechapterhead
+\renewcommand{\@makechapterhead}[1]{%
+    \begingroup\setstretch{2}\berkeley@makechapterhead{#1}\endgroup
+    % Reserve the first-line leading omitted by the single-spaced body.
+    \vspace{\baselineskip}}
+\renewcommand{\newthought}[1]{%
+    \addvspace{2\baselineskip plus 0.5ex minus 0.2ex}%
+    \noindent\textsc{#1}}
 \renewcommand{\dnormalspacing}{1.0}
 \renewcommand{\dcompressedspacing}{1.0}
 \renewcommand{\bibfont}{\normalfont\normalsize}

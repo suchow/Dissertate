@@ -21,7 +21,7 @@
 % Rackham caps headings at 16 points and requires the Chapter label.
 % Retain the house alignment and school accent within those constraints.
 \def\@makechapterhead#1{\vspace*{51.662pt}{\setstretch{1}\parindent\z@\raggedleft\normalfont\fontsize{16}{20}\selectfont\color{SchoolColor}
-    \ifnum\c@secnumdepth>\m@ne \@chapapp\space\thechapter\par\fi #1\par\nobreak\vskip24pt}}
+    \ifnum\c@secnumdepth>\m@ne {\addfontfeatures{Numbers=Lining}\@chapapp\space\thechapter}\par\fi #1\par\nobreak\vskip24pt}}
 \def\@makeschapterhead#1{\vspace*{51.662pt}{\setstretch{1}\parindent\z@\raggedleft\normalfont\fontsize{16}{20}\selectfont\color{SchoolColor} #1\par\nobreak\vskip24pt}}
 \setlength{\cftbeforetoctitleskip}{51.662pt}
 \setlength{\cftbeforeloftitleskip}{51.662pt}

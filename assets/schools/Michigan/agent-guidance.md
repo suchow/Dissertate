@@ -19,3 +19,5 @@ Title and chapter accents use Michigan Blue `#00274C` ([university library palet
 The body retains the house text width of 5.75 inches, centered horizontally on US Letter paper. The wider side margins preserve the school constraints described above.
 
 The optional colophon follows the references and appendices. No inspected rule explicitly requires the bibliography to be the final page in this edition.
+
+Chapter labels use lining figures within the 16-point limit. This distinguishes the numerals 0 and 1 from lowercase letters.

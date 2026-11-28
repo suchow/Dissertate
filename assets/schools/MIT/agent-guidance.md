@@ -4,7 +4,7 @@ This template covers a single-author, single-degree MIT Ph.D. thesis. It does no
 
 The title page counts as 1 without a printed number. Arabic numbering continues through the abstract, preliminaries, body, appendices, and references. Do not reset the body to 1. The abstract immediately follows the title page and is single-spaced, generally no more than 500 words. Acknowledgments, a biography if included, notes, and references are single-spaced. The template retains double-spaced body text unless `dsingle` is selected. US Letter paper, the configured margins, bottom-centered page numbers, and EB Garamond body text are template defaults. MIT suggests a sans serif font but explicitly does not require one. Mathematics retains the base class math fonts; review the PDF for consistent and embedded fonts.
 
-In `frontmatter/personalize.tex`, set the title as submitted to the registrar, preferred author name, department, supervisor, and degree-conferral month and year. MIT conferral months are February, May or June, and September. Add these school fields after the existing personal details:
+In `frontmatter/personalize.tex`, set the title as submitted to the registrar, preferred author name, department, supervisor, and degree-conferral month and year. MIT conferral months are February, May or June, and September. Set `\department` without the “Department of” prefix; the title and abstract add it. For a program with a different official unit name, set the complete wording with `\mitdepartmentname{Program in [Official name]}`. Add these school fields after the existing personal details:
 
 ```tex
 \mitpreviousdegrees{[Previous degrees, institutions, and years]}

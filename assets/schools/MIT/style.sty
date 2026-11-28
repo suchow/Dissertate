@@ -13,6 +13,9 @@
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\normalfont\normalsize\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
 \pagestyle{plain}
 
+% The shared department field omits the unit prefix.
+\newcommand{\mitdepartmentname}[1]{\gdef\mit@departmentname{#1}}
+\mitdepartmentname{Department of \@department}
 \newcommand{\mitpreviousdegrees}[1]{\gdef\mit@previousdegrees{#1}}
 \newcommand{\mitsubmissiondate}[1]{\gdef\mit@submissiondate{#1}}
 \newcommand{\mitsupervisortitle}[1]{\gdef\mit@supervisortitle{#1}}
@@ -37,7 +40,7 @@
  by\par\vspace{12pt}
  \theauthor\par
  \mit@previousdegrees\par\vspace{12pt}
- Submitted to the \@department\ in partial fulfillment of the requirements for the degree of\par
+ Submitted to the \mit@departmentname\ in partial fulfillment of the requirements for the degree of\par
  Doctor of Philosophy\par
  at the\par
  Massachusetts Institute of Technology\par
@@ -47,7 +50,7 @@
  \end{center}
  \vspace{2\baselineskip}
  \noindent\begin{tabular}{@{}l@{\quad}p{0.72\linewidth}}
- Authored by: & \theauthor\\ & \@department\\ & \mit@submissiondate\\[\baselineskip]
+ Authored by: & \theauthor\\ & \mit@departmentname\\ & \mit@submissiondate\\[\baselineskip]
  Certified by: & \@advisor\\ & \mit@supervisortitle\\ & \mit@supervisordepartment, Thesis supervisor\\[\baselineskip]
  Accepted by: & \mit@acceptedby\\ & \mit@acceptedtitle
  \end{tabular}
@@ -56,7 +59,7 @@
 \newcommand{\abstractpage}{%
  \begingroup\setstretch{1}
  \begin{center}\textcolor{SchoolColor}{\thetitle}\par\medskip by\par\medskip\theauthor\par\medskip
- Submitted to the \@department\ on \mit@submissiondate\ in Partial Fulfillment of the Requirements for the Degree of Doctor of Philosophy\par
+ Submitted to the \mit@departmentname\ on \mit@submissiondate\ in Partial Fulfillment of the Requirements for the Degree of Doctor of Philosophy\par
  \end{center}\medskip
  \noindent ABSTRACT\par\medskip
  \input{frontmatter/abstract}\par\medskip
