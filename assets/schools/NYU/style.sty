@@ -115,16 +115,16 @@
 	\rm
 }
 
-\newcommand{\dedicationpage}{
-	\newpage
-    \chapter*{Dedication}
-	\phantomsection
-	\addcontentsline{toc}{chapter}{Dedication}
-	\vspace*{\fill}
-	\scshape \noindent \input{frontmatter/dedication}
-	\vspace*{\fill}
-	\newpage
-	\rm
+\newcommand{\dedicationpage}{%
+    \clearpage\phantomsection
+    \addcontentsline{toc}{chapter}{Dedication}
+    \vspace*{\fill}
+    \begin{center}
+    {\huge Dedication\par}
+    \vspace{24pt}
+    \normalfont\normalsize\input{frontmatter/dedication}
+    \end{center}
+    \vspace*{\fill}\clearpage
 }
 
 \newcommand{\acknowledgments}{
@@ -163,3 +163,6 @@
     \bibliography{references}
     \bibliographystyle{apalike2}
 }
+
+% Match the minimum caption size after the house sans-serif optical scaling.
+\captionsetup{labelfont={sf,normalsize,singlespacing},textfont={sf,normalsize,singlespacing}}
