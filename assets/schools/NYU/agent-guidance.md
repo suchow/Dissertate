@@ -16,4 +16,4 @@ Edit `frontmatter/personalize.tex` for author metadata. Preserve the author's te
 
 The unused NYU logo asset is omitted from distribution. No inspected dissertation rule requires or recommends that institutional mark.
 
-The supplied figure uses synthetic data and labels sized for the NYU example. Its editable source is `figures/fig1.tex`; the template includes the generated PDF. Caption text uses the house sans-serif face at a nominal size that preserves the ten-point minimum after optical scaling. Verify sizes again when replacing artwork or changing its scale.
+The supplied figure uses synthetic data and labels sized for the NYU example. Its editable source is `figures/fig1.tex`; the template includes the generated PDF. Caption text uses the house sans-serif face at a nominal 13-point size that preserves the ten-point minimum after optical scaling. Verify sizes again when replacing artwork or changing its scale.
