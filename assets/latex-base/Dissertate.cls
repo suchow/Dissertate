@@ -31,6 +31,9 @@
 \toggletrue{DissertateColophonImage}
 \newcommand{\dissertatebodyfont}{EB Garamond}
 \newcommand{\dissertatedocumentname}{dissertation}
+\newcommand{\dissertatecolophonopening}[2]{%
+    \lettrine[lines=3,slope=-2pt,nindent=-4pt]{\textcolor{SchoolColor}{#1}}{#2}%
+}
 \newcommand{\dissertatecolophon}{%
     \iftoggle{DissertateColophon}{\input{endmatter/colophon}\clearpage}{}%
 }
@@ -157,7 +160,10 @@
 \renewcommand\bibname{References}
 \RequirePackage[super,comma,numbers]{natbib}
 \renewcommand{\bibnumfmt}[1]{[#1]}
-\RequirePackage[palatino]{quotchap}
+\RequirePackage{quotchap}
+% TU/lmr selects Latin Modern Roman 17 at display sizes (tulmr.fd).
+% Name the original tall, light numeral explicitly; body figures stay oldstyle.
+\renewcommand{\chapnumfont}{\microtypesetup{protrusion=false}\usefont{TU}{lmr}{m}{n}\fontsize{100}{130}\selectfont\color{chaptergrey}}
 % Compact school headings reserve no space for quotchap's overlaid epigraph.
 % Print pending epigraphs in normal flow after those headings instead.
 \newcommand{\dissertateprintchapterquote}{%
