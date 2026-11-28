@@ -15,7 +15,7 @@
 \renewcommand{\thefootnote}{\arabic{footnote}}
 % Guide 15 permits headings up to 36pt and requires uppercase chapter titles.
 % Keep the house right alignment while respecting that size ceiling.
-\renewcommand{\chapnumfont}{\normalfont\bfseries\fontsize{36}{42}\selectfont\color{chaptergrey}}
+\renewcommand{\chapnumfont}{\microtypesetup{protrusion=false}\usefont{TU}{lmr}{m}{n}\fontsize{36}{42}\selectfont\color{chaptergrey}}
 \def\@makechapterhead#1{\vspace*{0pt}{\parindent\z@\raggedleft\normalfont\setstretch{1}%
   \ifnum\c@secnumdepth>\m@ne\if@mainmatter
     \normalsize\MakeUppercase{\@chapapp}\space{\chapnumfont\thechapter}\par\nobreak\vskip12pt

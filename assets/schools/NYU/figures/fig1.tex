@@ -1,0 +1,26 @@
+% Synthetic example data; this figure reports no experimental results.
+\documentclass[12pt,border=8pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{lmroman12-regular.otf}
+\usepackage{tikz}
+\definecolor{ExamplePurple}{HTML}{57068C}
+\newcommand{\examplepanel}[2]{%
+  \begin{scope}[shift={#1}]
+    \draw[->] (0,0) -- (6.2,0) node[below left] {Input};
+    \draw[->] (0,0) -- (0,2.8);
+    \node[rotate=90] at (-0.65,1.4) {Response};
+    \node[anchor=west] at (0,3.25) {#2};
+    \draw[ExamplePurple,line width=1pt] (0.5,0.4) -- (1.7,0.8) -- (2.9,1.25) -- (4.1,1.6) -- (5.3,2.2);
+    \foreach \x/\y in {0.5/0.4,1.7/0.8,2.9/1.25,4.1/1.6,5.3/2.2}
+      \fill[ExamplePurple] (\x,\y) circle (2pt);
+    \node[below] at (1,0) {1};\node[below] at (3,0) {3};\node[below] at (5,0) {5};
+    \node[left] at (0,1) {1};\node[left] at (0,2) {2};
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[every node/.style={font=\normalfont\fontsize{12}{14}\selectfont}]
+\examplepanel{(0,0)}{A. Synthetic series}
+\examplepanel{(8,0)}{B. Synthetic series}
+\examplepanel{(0,-4.8)}{C. Synthetic series}
+\examplepanel{(8,-4.8)}{D. Synthetic series}
+\end{tikzpicture}
+\end{document}

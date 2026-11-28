@@ -31,6 +31,19 @@ class PackageLayoutTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(flat.read_bytes(), before)
 
+    def test_school_figure_overrides_shared_example(self):
+        with tempfile.TemporaryDirectory(prefix="dissertate-nyu-figure-") as name:
+            archive = Path(name) / "nyu.zip"
+            subprocess.run([sys.executable, "-I", str(ROOT / "scripts/package-latex"),
+                            "NYU", str(archive)], check=True, capture_output=True)
+            with ZipFile(archive) as package:
+                prefix = "Dissertate-NYU-LaTeX/figures/"
+                for filename in ("fig1.pdf", "fig1.tex"):
+                    self.assertEqual(package.read(prefix + filename),
+                                     (ROOT / "assets/schools/NYU/figures" / filename).read_bytes())
+                self.assertEqual(package.read(prefix + "fig2.pdf"),
+                                 (ROOT / "assets/latex-base/figures/fig2.pdf").read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()
