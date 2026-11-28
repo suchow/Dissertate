@@ -19,6 +19,9 @@
 % https://grad.berkeley.edu/academics/degree-progress/dissertation/
 \geometry{reset,letterpaper,width=5.75in,centering,top=1in,bottom=1.25in,footskip=.4in}
 % Keep the house display composition independent of single-spaced body text.
+% Reserve the house top space before both epigraph and chapter heading.
+\AtBeginDocument{\patchcmd{\chapter}{\@printcites}{\vspace*{27bp}\@printcites}{}{%
+    \ClassError{Dissertate}{Cannot reserve Berkeley display space}{Check the chapter definition.}}}
 \AtBeginEnvironment{savequote}{\setstretch{2}}
 \let\berkeley@makechapterhead\@makechapterhead
 \renewcommand{\@makechapterhead}[1]{%
