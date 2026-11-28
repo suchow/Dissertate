@@ -15,3 +15,5 @@ Include an institutional mark only when applicable dissertation rules require or
 Citation and URL text remains black within running text. School color is confined to permitted title and chapter accents.
 
 The blue numeral is a deliberate palette change from the historical gold. It provides stronger contrast on white.
+
+Chapter display spacing retains the house scale independently of single-spaced body text. This preserves separation between the epigraph, large numeral, title, and opening paragraph.
