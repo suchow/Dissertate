@@ -39,6 +39,10 @@ def main():
     with zipfile.ZipFile(archive) as package:
         package.extractall(destination / "package")
     project = destination / "package/Dissertate-Generic-LaTeX"
+    # Replace only the isolated package example appendix with a short fixture.
+    (project / "chapters/appendixA.tex").write_text(
+        "\\chapter{Synthetic appendix}\\label{app:lyx-fixture}\n"
+        "This external appendix checks the Generic back-matter hook.\n")
     user = destination / "lyx-user"
     (user / "layouts").mkdir(parents=True)
     shutil.copyfile(ROOT / "examples/lyx/dissertate.layout", user / "layouts/dissertate.layout")
@@ -65,7 +69,8 @@ def main():
                       "\\babelfont", "\\setmathfont", "unicode-math"):
         if forbidden in generated:
             raise RuntimeError("Export overrides class fonts: " + forbidden)
-    if "\\frontmatter" not in generated or "Generic LyX export" not in generated:
+    if ("\\frontmatter" not in generated or "\\backmatter" not in generated
+            or "Generic LyX export" not in generated):
         raise RuntimeError("Export omitted the hook or chapter")
     if not re.search(r"formula is(?:~|\s+)\$", generated):
         raise RuntimeError("Export omitted spacing before inline math")
@@ -80,14 +85,23 @@ def main():
     latex = ["xelatex", "-no-shell-escape", "-interaction=nonstopmode",
              "-halt-on-error", "lyx-review.tex"]
     run(latex, project, env, evidence / "latex-pass-1.log", timeout=120)
+    run(["bibtex", "lyx-review"], project, env, evidence / "bibtex.log")
     run(latex, project, env, evidence / "latex-pass-2.log", timeout=120)
+    run(latex, project, env, evidence / "latex-pass-3.log", timeout=120)
+    final_log = (evidence / "latex-pass-3.log").read_text()
+    if "undefined references" in final_log or "undefined citations" in final_log:
+        raise RuntimeError("Final PDF has unresolved references or citations")
     run(["pdffonts", "lyx-review.pdf"], project, env, evidence / "fonts.txt")
     if "Garamond" not in (evidence / "fonts.txt").read_text():
         raise RuntimeError("Expected class body font was not embedded")
     run(["pdftotext", "lyx-review.pdf", str(evidence / "text.txt")], project, env,
         evidence / "text-extraction.log")
-    if "Generic LyX export" not in (evidence / "text.txt").read_text():
-        raise RuntimeError("Expected chapter text is absent from PDF")
+    extracted = (evidence / "text.txt").read_text()
+    if any(marker not in extracted for marker in
+           ("Generic LyX export", "Synthetic appendix", "Eigen", "1971")):
+        raise RuntimeError("Expected chapter, appendix, or bibliography text is absent from PDF")
+    if "??" in extracted:
+        raise RuntimeError("PDF contains an unresolved cross-reference")
     run(["pdftohtml", "-xml", "-i", "-stdout", "lyx-review.pdf"], project, env,
         evidence / "text-fonts.xml")
     xml = ET.fromstring((evidence / "text-fonts.xml").read_bytes())
@@ -101,7 +115,7 @@ def main():
     shutil.copyfile(project / "lyx-review.pdf", evidence / "lyx-review.pdf")
     (evidence / "result.json").write_text(json.dumps({
         "lyx_executable_sha256": hashlib.sha256(executable.read_bytes()).hexdigest(),
-        "runtime": "LyX 2.5.2", "scope": "Generic front matter, one chapter, and inline math",
+        "runtime": "LyX 2.5.2", "scope": "Generic front matter, one chapter, inline math, external appendix, and BibTeX bibliography",
         "body_paragraph_fonts": body_fonts,
         "export_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
         "pdf_sha256": hashlib.sha256((evidence / "lyx-review.pdf").read_bytes()).hexdigest(),
