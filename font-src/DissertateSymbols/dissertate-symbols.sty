@@ -1,0 +1,9 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dissertate-symbols}[2026/11/30 Optional Dissertate text symbols]
+\RequirePackage{fontspec}
+\newfontfamily\dissertatesymbolfont{DissertateSymbols-Regular.otf}
+\DeclareRobustCommand{\DissertateArrowToBar}{%
+  {\dissertatesymbolfont\char"21E5}}
+\DeclareRobustCommand{\DissertateArrowTailDiamond}{%
+  {\dissertatesymbolfont\char"291E}}
+\endinput
