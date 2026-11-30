@@ -65,5 +65,36 @@ This synthetic document checks the exported class, external front matter, and cl
 .
 \end_layout
 
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+Appendix~
+\backslash
+ref{app:lyx-fixture}.~
+\backslash
+citep{Eigen1971}
+\end_layout
+
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+backmatter
+\end_layout
+
+\end_inset
+
+\end_layout
+
 \end_body
 \end_document
